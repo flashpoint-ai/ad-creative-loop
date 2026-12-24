@@ -9,3 +9,6 @@ next-env.d.ts
 
 ad-loop-result.json
 ad-drafts.json
+
+.DS_Store
+AGENTS.md

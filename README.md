@@ -2,6 +2,8 @@
 
 **Write ads, find out what holds people back, fix it, and go again.**
 
+![Demo with made-up data: run the loop and watch the best ad climb from 42% to 58%](docs/demo.gif)
+
 **[Try the live demo](https://ad-creative-loop.vercel.app)** (made-up data, no keys, no spend)
 
 ## The problem
@@ -51,9 +53,19 @@ npm install
 npm run dev       # the web app at http://localhost:3000
 ```
 
-To write ads for your own product, copy `.env.example` to `.env.local`, paste your key after `ANTHROPIC_API_KEY=`, restart, and click **Your product**. A pasted key works on your own computer. On a public URL like Vercel you turn it on yourself with `CLAUDE_MODE=live`, because anyone with the link could use it.
+### Where to put your key
 
-Or stay in the terminal:
+The demo needs no key. To write ads for your own product:
+
+1. Get a [Claude API key](https://platform.claude.com).
+2. Copy `.env.example` to `.env.local`.
+3. Paste the key after `ANTHROPIC_API_KEY=`.
+4. Restart `npm run dev` and click **Your product**.
+
+`.env.local` stays on your computer. Git ignores it. On a public URL like Vercel, a key does nothing until you also set `CLAUDE_MODE=live`, because anyone with the link could use it.
+
+### Or stay in the terminal
+
 
 ```bash
 npm run loop                                                # the demo
@@ -168,7 +180,7 @@ scripts/self-test.ts  runs the whole loop in demo mode (npm test)
 ## Known gaps
 
 - Text ads only for now. Picture ads would need image questions in the test.
-- Neither the Claude step nor the Flashpoint steps have had a live run in this app yet. Both use the same clients and argument names that worked in [Concept Check](https://github.com/flashpoint-ai/concept-check) and [Desk to Field](https://github.com/flashpoint-ai/desk-to-field). The `chat` tool's `brief` argument comes from the docs.
+- The Flashpoint steps haven't had a live run in this app yet. They use the same clients and argument names that worked in [Concept Check](https://github.com/flashpoint-ai/concept-check) and [Desk to Field](https://github.com/flashpoint-ai/desk-to-field). The `chat` tool's `brief` argument comes from the docs.
 - AI personas can answer differently when a question is reworded. Confirm the final ad with real people before you spend on it.
 
 [Open an issue](https://github.com/flashpoint-ai/ad-creative-loop/issues) with an ad that surprised you, or a kind of ad you'd like it to write. If it helps, star the repo so you can find it for your next campaign.
